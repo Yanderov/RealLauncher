@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>RealLauncher</AssemblyName>
+    <RootNamespace>RealLauncher</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <!-- Сборка в один exe, как оригинал: framework-dependent single-file.
+         Публикация: dotnet publish -c Release -r win-x64 (self-contained false), см. build.bat -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <!-- WebView2Loader.dll встраивается в exe (как в оригинальной сборке),
+         чтобы exe работал один, без файлов рядом. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+  <!-- Веб-интерфейс: файлы лежат в web/, а имена ресурсов в сборке
+       (LogicalName) сохранены точно как в оригинале: префикс web__ ,
+       разделители вложенных папок - обратный слеш.
+       Program.ExtractWebAssets() ищет ресурсы по префиксу "web__"
+       и распаковывает их в %LocalAppData%\RealLauncher\web\. -->
+  <ItemGroup>
+    <EmbeddedResource Include="web\index.html" LogicalName="web__index.html" />
+    <EmbeddedResource Include="web\style.css" LogicalName="web__style.css" />
+    <EmbeddedResource Include="web\bootstrap-icons.css" LogicalName="web__bootstrap-icons.css" />
+    <EmbeddedResource Include="web\vendor.js" LogicalName="web__vendor.js" />
+    <EmbeddedResource Include="web\css_mappings.js" LogicalName="web__css_mappings.js" />
+    <EmbeddedResource Include="web\webview_stub.js" LogicalName="web__webview_stub.js" />
+    <EmbeddedResource Include="web\src\imports.js" LogicalName="web__src\imports.js" />
+    <EmbeddedResource Include="web\src\constants.js" LogicalName="web__src\constants.js" />
+    <EmbeddedResource Include="web\src\models.js" LogicalName="web__src\models.js" />
+    <EmbeddedResource Include="web\src\download.js" LogicalName="web__src\download.js" />
+    <EmbeddedResource Include="web\src\controller.js" LogicalName="web__src\controller.js" />
+    <EmbeddedResource Include="web\src\components.js" LogicalName="web__src\components.js" />
+    <EmbeddedResource Include="web\src\views.js" LogicalName="web__src\views.js" />
+    <EmbeddedResource Include="web\src\main.js" LogicalName="web__src\main.js" />
+    <EmbeddedResource Include="web\assets\asset_0.png" LogicalName="web__assets\asset_0.png" />
+    <EmbeddedResource Include="web\assets\asset_1.png" LogicalName="web__assets\asset_1.png" />
+    <EmbeddedResource Include="web\assets\asset_2.png" LogicalName="web__assets\asset_2.png" />
+    <EmbeddedResource Include="web\assets\asset_3.png" LogicalName="web__assets\asset_3.png" />
+    <EmbeddedResource Include="web\assets\asset_4.png" LogicalName="web__assets\asset_4.png" />
+    <EmbeddedResource Include="web\assets\asset_5.png" LogicalName="web__assets\asset_5.png" />
+    <EmbeddedResource Include="web\assets\asset_6.png" LogicalName="web__assets\asset_6.png" />
+    <EmbeddedResource Include="web\assets\asset_7.ttf" LogicalName="web__assets\asset_7.ttf" />
+    <EmbeddedResource Include="web\assets\asset_8.ttf" LogicalName="web__assets\asset_8.ttf" />
+    <EmbeddedResource Include="web\assets\asset_9.ttf" LogicalName="web__assets\asset_9.ttf" />
+    <EmbeddedResource Include="web\assets\asset_10.woff2" LogicalName="web__assets\asset_10.woff2" />
+    <EmbeddedResource Include="web\assets\asset_11.woff" LogicalName="web__assets\asset_11.woff" />
+    <EmbeddedResource Include="web\assets\avatar_default.jpg" LogicalName="web__assets\avatar_default.jpg" />
+    <EmbeddedResource Include="web\assets\logo.png" LogicalName="web__assets\logo.png" />
+  </ItemGroup>
+
+</Project>
