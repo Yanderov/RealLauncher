@@ -344,6 +344,7 @@ internal sealed class LauncherForm : Form
 			switch (text2)
 			{
 			case "WINDOW_EXIT":
+				LogDebug("WINDOW_EXIT requested by page");
 				Close();
 				return;
 			case "WINDOW_MINIMIZE":

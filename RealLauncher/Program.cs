@@ -60,6 +60,10 @@ internal static class Program
 		};
 		string webDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RealLauncher", "web");
 		LauncherForm launcher = new LauncherForm(webDir);
+		// Application.Run shows the form immediately; keep it invisible (no taskbar
+		// button, zero opacity) until WebView2 has loaded, so no gray empty window.
+		launcher.Opacity = 0.0;
+		launcher.ShowInTaskbar = false;
 		try
 		{
 			launcher.Load += async (object? _, EventArgs _) =>
@@ -70,7 +74,9 @@ internal static class Program
 					LauncherForm.LogDebug("startup: assets extracted");
 					await launcher.InitializeAsync(webDir2);
 					LauncherForm.LogDebug("startup: navigation completed");
-					launcher.Show();
+					launcher.ShowInTaskbar = true;
+					launcher.Opacity = 1.0;
+					launcher.Activate();
 					LauncherForm.LogDebug("startup: launcher shown");
 				}
 				catch (Exception ex)
@@ -78,6 +84,8 @@ internal static class Program
 					LauncherForm.LogDebug("startup failed: " + ex);
 					try
 					{
+						launcher.ShowInTaskbar = true;
+						launcher.Opacity = 1.0;
 						launcher.Show();
 					}
 					catch
@@ -86,6 +94,7 @@ internal static class Program
 				}
 			};
 			Application.Run(launcher);
+			LauncherForm.LogDebug("main loop exited");
 			mutex.ReleaseMutex();
 		}
 		finally
