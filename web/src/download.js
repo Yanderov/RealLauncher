@@ -180,7 +180,11 @@ async function resolveDownloadPlan(onProgress) {
 
   // 4) RealClient mod (latest GitHub Release)
   done("Fetching RealClient mod (GitHub)...");
-  const release = await (await fetch(RC_REALCLIENT_RELEASE_API)).json();
+  // no-store: WebView2's HTTP cache served a stale releases/latest response right
+  // after a new release was published, so the launcher kept downloading the old mod.
+  const release = await (
+    await fetch(RC_REALCLIENT_RELEASE_API, { cache: "no-store" })
+  ).json();
   const modAsset =
     (release.assets || []).find((a) => a.name.endsWith(".jar")) ||
     (release.assets || [])[0];
