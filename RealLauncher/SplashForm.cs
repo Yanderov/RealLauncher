@@ -30,6 +30,7 @@ internal sealed class SplashForm : Form
 	public SplashForm()
 	{
 		Text = "RealClient";
+		ShowInTaskbar = false;
 		Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 		FormBorderStyle = FormBorderStyle.None;
 		ClientSize = new Size(800, 480);

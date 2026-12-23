@@ -14,9 +14,17 @@ internal static class Program
 	[STAThread]
 	private static void Main()
 	{
-		bool createdNew;
-		using Mutex mutex = new Mutex(initiallyOwned: true, "RealLauncherSingleInstance", out createdNew);
-		if (!createdNew)
+		using Mutex mutex = new Mutex(false, "Global\\RealLauncherSingleInstance");
+		bool ownsMutex;
+		try
+		{
+			ownsMutex = mutex.WaitOne(0);
+		}
+		catch (AbandonedMutexException)
+		{
+			ownsMutex = true;
+		}
+		if (!ownsMutex)
 		{
 			Process[] processesByName = Process.GetProcessesByName("RealLauncher");
 			foreach (Process process in processesByName)
