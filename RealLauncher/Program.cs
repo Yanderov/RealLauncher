@@ -62,62 +62,31 @@ internal static class Program
 		LauncherForm launcher = new LauncherForm(webDir);
 		try
 		{
-			SplashForm splash = new SplashForm();
-			try
+			launcher.Load += async (object? _, EventArgs _) =>
 			{
-				launcher.Load += async (object? _, EventArgs _) =>
+				try
 				{
-					Stopwatch sw = Stopwatch.StartNew();
+					string webDir2 = await Task.Run((Func<string>)ExtractWebAssets);
+					LauncherForm.LogDebug("startup: assets extracted");
+					await launcher.InitializeAsync(webDir2);
+					LauncherForm.LogDebug("startup: navigation completed");
+					launcher.Show();
+					LauncherForm.LogDebug("startup: launcher shown");
+				}
+				catch (Exception ex)
+				{
+					LauncherForm.LogDebug("startup failed: " + ex);
 					try
 					{
-						splash.Show();
-						LauncherForm.LogDebug("startup: splash shown");
-						string webDir2 = await Task.Run((Func<string>)ExtractWebAssets);
-						LauncherForm.LogDebug("startup: assets extracted");
-						await launcher.InitializeAsync(webDir2);
-						LauncherForm.LogDebug("startup: navigation completed");
-						long elapsedMilliseconds = sw.ElapsedMilliseconds;
-						if (elapsedMilliseconds < 650)
-						{
-							await Task.Delay((int)(650 - elapsedMilliseconds));
-						}
-						await FadeOpacity(splash, 1.0, 0.0, 150);
-						splash.Close();
-						launcher.Opacity = 0.0;
 						launcher.Show();
-						LauncherForm.LogDebug("startup: launcher shown");
-						await FadeOpacity(launcher, 0.0, 1.0, 180);
-						launcher.Opacity = 1.0;
 					}
-					catch (Exception ex)
+					catch
 					{
-						LauncherForm.LogDebug("startup failed: " + ex);
-						try
-						{
-							splash.Close();
-						}
-						catch
-						{
-						}
-						try
-						{
-							launcher.Show();
-						}
-						catch
-						{
-						}
 					}
-				};
-				Application.Run(launcher);
-				mutex.ReleaseMutex();
-			}
-			finally
-			{
-				if (splash != null)
-				{
-					((IDisposable)splash).Dispose();
 				}
-			}
+			};
+			Application.Run(launcher);
+			mutex.ReleaseMutex();
 		}
 		finally
 		{
@@ -126,19 +95,6 @@ internal static class Program
 				((IDisposable)launcher).Dispose();
 			}
 		}
-	}
-
-	private static async Task FadeOpacity(Form form, double from, double to, int ms)
-	{
-		Stopwatch sw = Stopwatch.StartNew();
-		form.Opacity = from;
-		while (sw.ElapsedMilliseconds < ms)
-		{
-			double num = (double)sw.ElapsedMilliseconds / (double)ms;
-			form.Opacity = from + (to - from) * num;
-			await Task.Delay(16);
-		}
-		form.Opacity = to;
 	}
 
 	[DllImport("user32.dll")]
